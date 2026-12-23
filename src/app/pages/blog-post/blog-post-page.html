@@ -15,36 +15,16 @@
     <p class="post__summary">{{ post().summary }}</p>
     <ul class="post__tags" aria-label="Tags">
       @for (tag of post().tags; track tag) {
-        <li><a class="chip" [routerLink]="['/blog/tags', tag]">#{{ tag }}</a></li>
+        <li><a muiChip class="chip" [routerLink]="['/blog/tags', tag]">#{{ tag }}</a></li>
       }
     </ul>
   </header>
 
-  <ng-template #tocList>
-    <ol class="toc__list">
-      @for (item of post().toc; track item.id) {
-        <li>
-          <a class="toc__link" [class.toc__link--sub]="item.depth === 3" [routerLink]="[]" [fragment]="item.id">{{ item.text }}</a>
-        </li>
-      }
-    </ol>
-  </ng-template>
-
   <div class="post__layout" [class.post__layout--with-toc]="post().toc.length > 0">
     @if (post().toc.length) {
-      <details class="toc toc--mobile">
-        <summary>On this page</summary>
-        <ng-container [ngTemplateOutlet]="tocList" />
-      </details>
+      <mui-toc class="toc" collapsible breakpoint="64rem" [items]="post().toc" />
     }
 
     <div class="prose" [innerHTML]="body()"></div>
-
-    @if (post().toc.length) {
-      <nav class="toc toc--desktop" aria-label="On this page">
-        <p class="toc__title">On this page</p>
-        <ng-container [ngTemplateOutlet]="tocList" />
-      </nav>
-    }
   </div>
 </article>

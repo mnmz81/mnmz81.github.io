@@ -6,9 +6,9 @@
 
   @if (index().posts.length) {
     <nav class="tag-filter" aria-label="Filter by tag">
-      <a class="chip chip--active" routerLink="/blog" aria-current="page">All</a>
+      <a muiChip [selected]="true" class="chip chip--active" routerLink="/blog" aria-current="page">All</a>
       @for (t of index().tags; track t.tag) {
-        <a class="chip" [routerLink]="['/blog/tags', t.tag]">#{{ t.tag }} <span class="tag-filter__count">({{ t.count }})</span></a>
+        <a muiChip class="chip" [routerLink]="['/blog/tags', t.tag]">#{{ t.tag }} <span class="tag-filter__count">({{ t.count }})</span></a>
       }
     </nav>
 

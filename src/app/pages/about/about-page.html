@@ -8,41 +8,32 @@
     <div class="about__main">
       <section aria-labelledby="experience-title">
         <h2 id="experience-title" class="section__title">Experience</h2>
-        <ol class="timeline">
+        <mui-timeline class="timeline">
           @for (job of cv.experience; track job.company + job.start) {
-            <li class="timeline__item">
-              <div class="timeline__head">
-                <h3 class="timeline__role">{{ job.role }}</h3>
-                <p class="timeline__meta">
-                  {{ job.company }} · {{ job.location }} · <span class="timeline__dates">{{ job.start }} – {{ job.end }}</span>
-                </p>
-              </div>
+            <mui-timeline-item class="timeline__item" headingLevel="3" [heading]="job.role">
+              <p class="timeline__meta">
+                {{ job.company }} · {{ job.location }} · <span class="timeline__dates">{{ job.start }} – {{ job.end }}</span>
+              </p>
               <ul class="timeline__bullets">
                 @for (bullet of job.bullets; track bullet) {
                   <li>{{ bullet }}</li>
                 }
               </ul>
-            </li>
+            </mui-timeline-item>
           }
-        </ol>
+        </mui-timeline>
       </section>
 
       <section aria-labelledby="skills-title">
         <h2 id="skills-title" class="section__title">Skills</h2>
-        <dl class="skills">
-          @for (group of cv.skills; track group.name) {
-            <div class="skills__group">
-              <dt class="skills__name">{{ group.name }}</dt>
-              <dd class="skills__value">
-                <ul class="skills__items">
-                  @for (item of group.items; track item) {
-                    <li>{{ item }}</li>
-                  }
-                </ul>
-              </dd>
-            </div>
-          }
-        </dl>
+        <ng-template #skillValue let-group>
+          <ul class="skills__items">
+            @for (item of skillItems(group.term); track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </ng-template>
+        <mui-description-list class="skills" [items]="skills()" />
       </section>
     </div>
 

@@ -1,12 +1,13 @@
 import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Chip } from '@mushilu-san/ui/primitives';
 import type { ContentIndex } from '../../core/content.models';
 import { SeoService } from '../../core/seo.service';
 import { PostCard } from '../../shared/post-card/post-card';
 
 @Component({
   selector: 'app-blog-list-page',
-  imports: [RouterLink, PostCard],
+  imports: [RouterLink, PostCard, Chip],
   templateUrl: './blog-list-page.html',
   styleUrl: './blog-list-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

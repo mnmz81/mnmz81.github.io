@@ -28,7 +28,7 @@ describe('AboutPage', () => {
 
   it('renders every skill group as a named list', async () => {
     const el = await render();
-    const groups = el.querySelectorAll('.skills__group');
+    const groups = el.querySelectorAll('.skills [part="row"]');
     expect(groups).toHaveLength(CV.skills.length);
     CV.skills.forEach((group, i) => {
       expect(groups[i].querySelector('dt')?.textContent).toBe(group.name);

@@ -29,7 +29,7 @@ describe('PostCard', () => {
 
   it('links the title to the post', async () => {
     const el = await render();
-    const link = el.querySelector('.post-card__title a');
+    const link = el.querySelector('.post-card h3 a');
     expect(link?.getAttribute('href')).toBe('/blog/angular-signals-in-practice');
     expect(link?.textContent?.trim()).toBe(post.title);
   });
@@ -50,7 +50,7 @@ describe('PostCard', () => {
 
   it('sets the shared view-transition name on the title', async () => {
     const el = await render();
-    const title = el.querySelector<HTMLElement>('.post-card__title');
+    const title = el.querySelector<HTMLElement>('.post-card h3');
     expect(title?.style.getPropertyValue('view-transition-name')).toBe('post-title-angular-signals-in-practice');
   });
 });
