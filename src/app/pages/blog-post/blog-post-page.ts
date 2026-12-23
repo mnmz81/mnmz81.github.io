@@ -1,4 +1,5 @@
 import { DatePipe } from '@angular/common';
+import { Container } from '@mushilu-san/ui/layout';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
@@ -10,7 +11,7 @@ import { SITE, pageUrl } from '../../core/site.config';
 
 @Component({
   selector: 'app-blog-post-page',
-  imports: [RouterLink, DatePipe, Chip, Toc],
+  imports: [RouterLink, DatePipe, Chip, Toc, Container],
   templateUrl: './blog-post-page.html',
   styleUrl: './blog-post-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

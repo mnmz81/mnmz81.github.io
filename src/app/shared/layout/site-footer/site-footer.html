@@ -1,5 +1,5 @@
-<footer class="site-footer">
-  <section id="contact" class="container site-footer__contact" aria-labelledby="contact-title">
+<mui-site-footer class="site-footer">
+  <section slot="contact" id="contact" class="site-footer__contact" aria-labelledby="contact-title">
     <div>
       <h2 id="contact-title" class="site-footer__title">Contact</h2>
       <p class="site-footer__lead">
@@ -27,9 +27,7 @@
       }
     </ul>
   </section>
-  <div class="container site-footer__inner">
-    <p class="site-footer__copy">
-      © {{ year }} {{ author }} · <a class="site-footer__link" routerLink="/accessibility">Accessibility</a>
-    </p>
-  </div>
-</footer>
+  <p slot="copyright" class="site-footer__copy">
+    © {{ year }} {{ author }} · <a class="site-footer__link" routerLink="/accessibility">Accessibility</a>
+  </p>
+</mui-site-footer>

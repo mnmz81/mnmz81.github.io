@@ -1,17 +1,16 @@
-<div class="container section">
-  <header class="projects__intro">
-    <h1>Projects</h1>
+<div muiContainer maxWidth="var(--page-max)" class="section">
+  <mui-page-header class="projects__intro" heading="Projects">
     <p class="projects__lead">Things I've built: side projects and university work.</p>
-  </header>
+  </mui-page-header>
 
   @for (group of groups(); track group.id) {
     <section class="projects__group" [attr.aria-labelledby]="group.id">
       <h2 [id]="group.id" class="section__title">{{ group.title }}</h2>
-      <div class="projects__grid">
+      <mui-grid class="projects__grid" minColumnWidth="18rem" gap="6">
         @for (project of group.projects; track project.slug) {
           <app-project-card [project]="project" />
         }
-      </div>
+      </mui-grid>
     </section>
   } @empty {
     <p class="projects__empty">Projects are on the way.</p>

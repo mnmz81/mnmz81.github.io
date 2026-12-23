@@ -1,16 +1,15 @@
-<div class="container section">
+<div muiContainer maxWidth="var(--page-max)" class="section">
   <a class="tag__back" routerLink="/blog">← All posts</a>
-  <header class="tag__intro">
-    <h1>#{{ tag() }}</h1>
+  <mui-page-header class="tag__intro" [heading]="'#' + tag()">
     <p class="tag__count">{{ posts().length }} {{ posts().length === 1 ? 'post' : 'posts' }}</p>
-  </header>
+  </mui-page-header>
 
   @if (posts().length) {
-    <div class="tag__list">
+    <mui-grid class="tag__list" minColumnWidth="20rem" gap="6">
       @for (post of posts(); track post.slug; let i = $index) {
         <app-post-card [post]="post" />
       }
-    </div>
+    </mui-grid>
   } @else {
     <p class="tag__empty">No posts tagged “{{ tag() }}” yet.</p>
   }

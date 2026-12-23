@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { Container, PageHeader, Grid } from '@mushilu-san/ui/layout';
 import type { Project } from '../../core/content.models';
 import { SeoService } from '../../core/seo.service';
 import { ProjectCard } from '../../shared/project-card/project-card';
 
 @Component({
   selector: 'app-projects-page',
-  imports: [ProjectCard],
+  imports: [ProjectCard, Container, PageHeader, Grid],
   templateUrl: './projects-page.html',
   styleUrl: './projects-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

@@ -1,4 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { Card } from '@mushilu-san/ui/data-display';
+import { Container, Grid, Hero, Stack } from '@mushilu-san/ui/layout';
 import { RouterLink } from '@angular/router';
 import { Button } from '@mushilu-san/ui/primitives';
 import type { ContentIndex, Project } from '../../core/content.models';
@@ -13,7 +15,7 @@ const FEATURED_PROJECTS = 3;
 
 @Component({
   selector: 'app-home-page',
-  imports: [RouterLink, PostCard, ProjectCard, Button],
+  imports: [RouterLink, PostCard, ProjectCard, Button, Container, Grid, Hero, Stack, Card],
   templateUrl: './home-page.html',
   styleUrl: './home-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

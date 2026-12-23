@@ -1,8 +1,7 @@
-<div class="container about section">
-  <header class="about__intro">
-    <h1>About</h1>
+<div muiContainer maxWidth="var(--page-max)" class="about section">
+  <mui-page-header class="about__intro" heading="About">
     <p class="about__summary">{{ cv.summary }}</p>
-  </header>
+  </mui-page-header>
 
   <div class="about__layout">
     <div class="about__main">
@@ -46,11 +45,13 @@
       <section aria-labelledby="education-title">
         <h2 id="education-title" class="about__side-title">Education</h2>
         @for (edu of cv.education; track edu.degree) {
-          <article class="education__item">
-            <h3 class="education__degree">{{ edu.degree }}</h3>
-            <p class="education__meta">{{ edu.school }} · {{ edu.start }} – {{ edu.end }}</p>
-            <p class="education__details">{{ edu.details }}</p>
-          </article>
+          <mui-card variant="plain" class="education__item">
+            <article>
+              <h3 class="education__degree">{{ edu.degree }}</h3>
+              <p class="education__meta">{{ edu.school }} · {{ edu.start }} – {{ edu.end }}</p>
+              <p class="education__details">{{ edu.details }}</p>
+            </article>
+          </mui-card>
         }
       </section>
 

@@ -15,9 +15,3 @@
 .tag__empty {
   color: var(--color-muted);
 }
-
-.tag__list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(20rem, 100%), 1fr));
-  gap: var(--space-5);
-}

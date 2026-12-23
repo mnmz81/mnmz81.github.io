@@ -3,41 +3,41 @@
   border-bottom: 1px solid var(--color-border);
 }
 
+// Library components are not shadow DOM, so their parts are reached by attribute.
 .hero__inner {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: center;
+  --mui-hero-media-size: 11rem;
   gap: var(--space-6);
-}
+  padding-block: 0;
+  color: inherit;
+  font-family: inherit;
 
-.hero__text {
-  grid-area: 1 / 1;
+  ::ng-deep {
+    [part='text'] {
+      gap: 0;
+    }
+
+    [part='title'] {
+      margin-bottom: var(--space-2);
+    }
+
+    [part='headline'] {
+      margin-bottom: var(--space-3);
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    [part='tagline'] {
+      max-width: 38rem;
+      margin-bottom: var(--space-3);
+      color: var(--color-muted);
+      font-size: 1.0625rem;
+    }
+  }
 }
 
 .hero__photo {
-  grid-area: 1 / 2;
-  width: 11rem;
-  aspect-ratio: 1;
-  object-fit: cover;
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
-}
-
-.hero__name {
-  margin-bottom: var(--space-2);
-}
-
-.hero__headline {
-  margin-bottom: var(--space-3);
-  font-size: 1.25rem;
-  font-weight: 600;
-}
-
-.hero__tagline {
-  max-width: 38rem;
-  margin-bottom: var(--space-3);
-  color: var(--color-muted);
-  font-size: 1.0625rem;
 }
 
 .hero__facts {
@@ -53,9 +53,6 @@
 }
 
 .hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
   margin-top: var(--space-5);
 }
 
@@ -74,7 +71,6 @@
 
 .highlight {
   padding-top: var(--space-3);
-  border-top: 2px solid var(--color-accent);
 }
 
 .highlight__title {
@@ -101,12 +97,6 @@
   text-decoration: none;
 }
 
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
-  gap: var(--space-5);
-}
-
 // Home cards stay the same height: the full summary is on the projects page.
 .grid--clamp {
   --project-summary-lines: 4;
@@ -118,17 +108,11 @@
   }
 
   .hero__inner {
-    grid-template-columns: 1fr;
+    --mui-hero-media-size: 5rem;
     gap: var(--space-4);
   }
 
-  .hero__text,
   .hero__photo {
-    grid-area: auto;
-  }
-
-  .hero__photo {
-    width: 5rem;
     border-radius: var(--radius-md);
   }
 }

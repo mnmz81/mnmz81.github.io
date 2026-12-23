@@ -138,8 +138,9 @@
   }
 }
 
+// mui-card clips margins, so the last paragraph's margin adds to this one instead of collapsing into it.
 .education__item + .education__item {
-  margin-top: var(--space-4);
+  margin-top: var(--space-2);
 }
 
 .education__degree {
