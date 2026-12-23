@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component, TemplateRef, computed, inject, viewChild } from '@angular/core';
-import { DescriptionList, Timeline, TimelineItem } from '@mushilu-san/ui/data-display';
+import { Container, PageHeader } from '@mushilu-san/ui/layout';
+import { DescriptionList, Timeline, TimelineItem, Card } from '@mushilu-san/ui/data-display';
 import { CV } from '../../core/cv.data';
 import { SeoService } from '../../core/seo.service';
 
 @Component({
   selector: 'app-about-page',
-  imports: [DescriptionList, Timeline, TimelineItem],
+  imports: [DescriptionList, Timeline, TimelineItem, Container, PageHeader, Card],
   templateUrl: './about-page.html',
   styleUrl: './about-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

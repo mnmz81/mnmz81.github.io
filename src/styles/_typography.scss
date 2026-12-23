@@ -1,7 +1,8 @@
 h1,
 h2,
 h3,
-h4 {
+h4,
+:root :is(mui-page-header, mui-hero) [part='title'] {
   margin: 0 0 var(--space-4);
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -9,7 +10,8 @@ h4 {
   text-wrap: balance;
 }
 
-h1 {
+h1,
+:root :is(mui-page-header, mui-hero) [part='title'] {
   font-size: clamp(2rem, 3vw + 1rem, 2.75rem);
   font-weight: 800;
   letter-spacing: -0.03em;

@@ -1,71 +1,71 @@
 <section class="hero">
-  <div class="container hero__inner">
-    <img
-      class="hero__photo"
-      [src]="site.profileImage"
-      [alt]="'Portrait of ' + cv.name"
-      width="320"
-      height="320"
-      fetchpriority="high"
-    />
-    <div class="hero__text">
-      <h1 class="hero__name">{{ cv.name }}</h1>
-      <p class="hero__headline">{{ cv.headline }}</p>
-      <p class="hero__tagline">{{ cv.tagline }}</p>
-      <ul class="hero__facts">
+  <div muiContainer maxWidth="var(--page-max)">
+    <mui-hero class="hero__inner" [heading]="cv.name" [headline]="cv.headline" [tagline]="cv.tagline">
+      <img
+        slot="media"
+        class="hero__photo"
+        [src]="site.profileImage"
+        [alt]="'Portrait of ' + cv.name"
+        width="320"
+        height="320"
+        fetchpriority="high"
+      />
+      <ul slot="facts" class="hero__facts">
         @for (fact of cv.facts; track fact) {
           <li>{{ fact }}</li>
         }
       </ul>
 
-      <div class="hero__actions">
+      <mui-stack slot="actions" class="hero__actions" direction="row" gap="3" wrap>
         <a muiButton href="#contact">Contact</a>
         @if (site.features.blog) {
           <a muiButton variant="secondary" routerLink="/blog">Read the blog</a>
         } @else {
           <a muiButton variant="secondary" routerLink="/projects">Projects</a>
         }
-      </div>
-    </div>
+      </mui-stack>
+    </mui-hero>
   </div>
 </section>
 
-<section class="home-section container" aria-labelledby="highlights-title">
+<section muiContainer maxWidth="var(--page-max)" class="home-section" aria-labelledby="highlights-title">
   <h2 id="highlights-title" class="section__title">What I do</h2>
   <ul class="highlights">
     @for (item of cv.highlights; track item.title) {
-      <li class="highlight">
-        <h3 class="highlight__title">{{ item.title }}</h3>
-        <p class="highlight__text">{{ item.description }}</p>
+      <li>
+        <mui-card variant="plain" accent class="highlight">
+          <h3 class="highlight__title">{{ item.title }}</h3>
+          <p class="highlight__text">{{ item.description }}</p>
+        </mui-card>
       </li>
     }
   </ul>
 </section>
 
 @if (latestPosts().length) {
-  <section id="latest-posts" class="home-section container" aria-labelledby="posts-title">
+  <section id="latest-posts" muiContainer maxWidth="var(--page-max)" class="home-section" aria-labelledby="posts-title">
     <div class="section-head">
       <h2 id="posts-title" class="section__title">Latest posts</h2>
       <a routerLink="/blog" class="section-head__link">All posts →</a>
     </div>
-    <div class="grid">
+    <mui-grid class="grid" minColumnWidth="18rem" gap="6">
       @for (post of latestPosts(); track post.slug) {
         <app-post-card [post]="post" />
       }
-    </div>
+    </mui-grid>
   </section>
 }
 
 @if (featuredProjects().length) {
-  <section class="home-section container" aria-labelledby="projects-title">
+  <section muiContainer maxWidth="var(--page-max)" class="home-section" aria-labelledby="projects-title">
     <div class="section-head">
       <h2 id="projects-title" class="section__title">Featured projects</h2>
       <a routerLink="/projects" class="section-head__link">All projects →</a>
     </div>
-    <div class="grid grid--clamp">
+    <mui-grid class="grid grid--clamp" minColumnWidth="18rem" gap="6">
       @for (project of featuredProjects(); track project.slug) {
         <app-project-card [project]="project" />
       }
-    </div>
+    </mui-grid>
   </section>
 }

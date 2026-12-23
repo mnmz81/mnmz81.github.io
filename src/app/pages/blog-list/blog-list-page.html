@@ -1,8 +1,7 @@
-<div class="container section">
-  <header class="blog__intro">
-    <h1>Blog</h1>
+<div muiContainer maxWidth="var(--page-max)" class="section">
+  <mui-page-header class="blog__intro" heading="Blog">
     <p class="blog__lead">Notes on what I'm learning: AI engineering, Angular, algorithms from my M.Sc., and more.</p>
-  </header>
+  </mui-page-header>
 
   @if (index().posts.length) {
     <nav class="tag-filter" aria-label="Filter by tag">
@@ -12,11 +11,11 @@
       }
     </nav>
 
-    <div class="blog__list">
+    <mui-grid class="blog__list" minColumnWidth="20rem" gap="6">
       @for (post of index().posts; track post.slug; let i = $index) {
         <app-post-card [post]="post" />
       }
-    </div>
+    </mui-grid>
   } @else {
     <p class="blog__empty">First posts are on the way. Follow the <a href="/rss.xml">RSS feed</a> to get them.</p>
   }

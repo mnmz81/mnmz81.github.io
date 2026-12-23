@@ -1,7 +1,37 @@
 .site-footer {
+  --mui-site-footer-bg: var(--color-surface-2);
   margin-top: var(--space-8);
-  border-top: 1px solid var(--color-border);
-  background: var(--color-surface-2);
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+
+  // Library components are not shadow DOM, so their parts are reached by attribute.
+  ::ng-deep {
+    [part='footer'] {
+      gap: 0;
+      padding: 0;
+    }
+
+    [part='band'],
+    [part='bottom'] {
+      width: min(100% - 2rem, var(--container-max));
+      margin-inline: auto;
+    }
+
+    [part='intro'] {
+      flex: 1;
+    }
+
+    // Unused slot: empty, it would still take a flex gap.
+    [part='actions'] {
+      display: none;
+    }
+
+    [part='bottom'] {
+      padding-block: var(--space-4);
+      border-top: 1px solid var(--color-border);
+    }
+  }
 }
 
 .site-footer__contact {
@@ -22,7 +52,9 @@
   margin: 0;
 }
 
-.site-footer__email {
+// Two classes: the library colors footer links with `inherit`.
+.site-footer a.site-footer__email {
+  color: var(--color-accent);
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -38,11 +70,6 @@
   padding: 0;
   list-style: none;
 
-}
-
-.site-footer__inner {
-  padding-block: var(--space-4);
-  border-top: 1px solid var(--color-border);
 }
 
 .site-footer__copy {

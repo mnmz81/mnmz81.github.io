@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Button, Icon } from '@mushilu-san/ui/primitives';
+import { SiteFooter as MuiSiteFooter } from '@mushilu-san/ui/navigation';
 import { SITE } from '../../../core/site.config';
 
 interface SocialLink {
@@ -13,7 +14,7 @@ interface SocialLink {
 
 @Component({
   selector: 'app-site-footer',
-  imports: [RouterLink, Button, Icon],
+  imports: [RouterLink, Button, Icon, MuiSiteFooter],
   templateUrl: './site-footer.html',
   styleUrl: './site-footer.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

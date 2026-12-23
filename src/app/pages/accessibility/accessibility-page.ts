@@ -1,8 +1,10 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { Container, PageHeader } from '@mushilu-san/ui/layout';
 import { SeoService } from '../../core/seo.service';
 import { SITE } from '../../core/site.config';
 
 @Component({
+  imports: [Container, PageHeader],
   selector: 'app-accessibility-page',
   templateUrl: './accessibility-page.html',
   styleUrl: './accessibility-page.scss',

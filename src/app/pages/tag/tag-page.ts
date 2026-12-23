@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input } from '@angular/core';
+import { Container, PageHeader, Grid } from '@mushilu-san/ui/layout';
 import { RouterLink } from '@angular/router';
 import type { ContentIndex } from '../../core/content.models';
 import { SeoService } from '../../core/seo.service';
@@ -6,7 +7,7 @@ import { PostCard } from '../../shared/post-card/post-card';
 
 @Component({
   selector: 'app-tag-page',
-  imports: [RouterLink, PostCard],
+  imports: [RouterLink, PostCard, Container, PageHeader, Grid],
   templateUrl: './tag-page.html',
   styleUrl: './tag-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

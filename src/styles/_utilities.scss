@@ -1,6 +1,20 @@
-.container {
-  width: min(100% - 2rem, var(--container-max));
-  margin-inline: auto;
+// Page width for `muiContainer`: the content box stays `--container-max` wide with 1rem gutters.
+:root {
+  --page-max: calc(var(--container-max) + 2rem);
+  --mui-container-gutter: 1rem;
+}
+
+// mui-page-header draws its own rule and spacing; here it is a plain page intro.
+:root mui-page-header {
+  padding-block: 0;
+  border-bottom: 0;
+  color: inherit;
+  font-family: inherit;
+}
+
+// No page actions: the empty slot would wrap under a long title and add a gap.
+:root mui-page-header [part='actions'] {
+  display: none;
 }
 
 .section {
