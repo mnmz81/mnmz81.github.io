@@ -1,14 +1,16 @@
-import { DatePipe, NgTemplateOutlet } from '@angular/common';
+import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
+import { Toc } from '@mushilu-san/ui/navigation';
+import { Chip } from '@mushilu-san/ui/primitives';
 import type { Post } from '../../core/content.models';
 import { SeoService } from '../../core/seo.service';
 import { SITE, pageUrl } from '../../core/site.config';
 
 @Component({
   selector: 'app-blog-post-page',
-  imports: [RouterLink, DatePipe, NgTemplateOutlet],
+  imports: [RouterLink, DatePipe, Chip, Toc],
   templateUrl: './blog-post-page.html',
   styleUrl: './blog-post-page.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

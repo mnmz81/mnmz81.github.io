@@ -54,44 +54,29 @@
   }
 }
 
-.timeline {
-  position: relative;
-  display: grid;
-  gap: var(--space-6);
-  margin: 0;
-  padding: 0 0 0 var(--space-6);
-  list-style: none;
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: var(--space-2);
-    bottom: var(--space-2);
-    left: 7px;
-    width: 2px;
-    background: var(--color-border);
-    border-radius: var(--radius-full);
+// Library components are not shadow DOM, so their parts are reached by attribute.
+.timeline ::ng-deep {
+  [part='heading'] {
+    margin-bottom: var(--space-1);
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
   }
-}
 
-.timeline__item {
-  position: relative;
-
-  &::before {
-    content: '';
-    position: absolute;
-    top: 0.4rem;
-    left: calc(-1 * var(--space-6) + 2px);
-    width: 12px;
-    height: 12px;
+  [part='marker']::before {
+    box-sizing: border-box;
     border: 2px solid var(--color-bg);
-    border-radius: 50%;
-    background: var(--color-accent);
   }
-}
 
-.timeline__role {
-  margin-bottom: var(--space-1);
+  [part='body'] {
+    padding-bottom: var(--space-6);
+  }
+
+  mui-timeline-item:last-child [part='body'] {
+    padding-bottom: 0;
+  }
 }
 
 .timeline__meta {
@@ -109,33 +94,32 @@
   max-width: var(--prose-max);
   margin: 0;
   padding-left: var(--space-5);
+  list-style-type: circle;
 }
 
-.skills {
-  display: grid;
-  gap: var(--space-3);
-  margin: 0;
-}
+.skills ::ng-deep {
+  [part='row'] {
+    display: grid;
+    gap: var(--space-1) var(--space-4);
+    padding-block: var(--space-3) 0;
+    border-top: 1px solid var(--color-border);
+    border-bottom: 0;
+  }
 
-.skills__group {
-  display: grid;
-  gap: var(--space-1) var(--space-4);
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--color-border);
-}
+  [part='row'] + [part='row'] {
+    margin-top: var(--space-3);
+  }
 
-@media (min-width: 40rem) {
-  .skills__group {
-    grid-template-columns: 9rem 1fr;
+  [part='term'] {
+    color: var(--color-text);
+    font-weight: 600;
   }
 }
 
-.skills__name {
-  font-weight: 600;
-}
-
-.skills__value {
-  margin: 0;
+@media (min-width: 40rem) {
+  .skills ::ng-deep [part='row'] {
+    grid-template-columns: 9rem 1fr;
+  }
 }
 
 .skills__items {

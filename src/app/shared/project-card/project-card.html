@@ -1,9 +1,7 @@
-<article class="project-card">
+<mui-entry-card class="project-card" headingLevel="3" [heading]="project().title" [summary]="project().summary">
   @if (project().image) {
-    <img class="project-card__image" [src]="project().image" alt="" loading="lazy" width="640" height="360" />
+    <img slot="media" class="project-card__image" [src]="project().image" alt="" loading="lazy" width="640" height="360" />
   }
-  <h3 class="project-card__title">{{ project().title }}</h3>
-  <p class="project-card__summary">{{ project().summary }}</p>
   <ul class="project-card__tech" aria-label="Technologies">
     @for (tech of project().tech; track tech) {
       <li><mui-chip>{{ tech }}</mui-chip></li>
@@ -31,4 +29,4 @@
       }
     </div>
   }
-</article>
+</mui-entry-card>

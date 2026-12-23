@@ -56,16 +56,15 @@ describe('BlogPostPage', () => {
 
   it('renders toc links as fragments', async () => {
     const el = await render();
-    const links = [...el.querySelectorAll('.toc--desktop a')];
+    const links = [...el.querySelectorAll('.toc a')];
     expect(links.map((a) => a.textContent?.trim())).toEqual(['Why signals', 'Computed values', 'Takeaways']);
     expect(links[0].getAttribute('href')).toMatch(/#why-signals$/);
-    expect(links[1].classList).toContain('toc__link--sub');
+    expect(links[1].parentElement?.style.getPropertyValue('--mui-toc-indent')).toBe('1');
   });
 
   it('omits the toc when the post has no headings', async () => {
     const el = await render({ ...FIXTURE_POST, toc: [] });
-    expect(el.querySelector('.toc--desktop')).toBeNull();
-    expect(el.querySelector('.toc--mobile')).toBeNull();
+    expect(el.querySelector('mui-toc')).toBeNull();
   });
 
   it('sets the title', async () => {

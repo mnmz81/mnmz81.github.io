@@ -2,15 +2,35 @@
   display: block;
 }
 
+// mui-entry-card is not shadow DOM, so its parts are reached by attribute.
 .project-card {
-  display: flex;
-  flex-direction: column;
   gap: var(--space-3);
   height: 100%;
   padding: var(--space-5);
-  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  background: var(--color-surface);
+
+  ::ng-deep [part='media'] {
+    margin: 0;
+    border-radius: 0;
+  }
+
+  ::ng-deep [part='title'] {
+    font-size: 1.125rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  ::ng-deep [part='summary'] {
+    flex: 1;
+    // A parent can set --project-summary-lines to clamp the text (home page).
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: var(--project-summary-lines, none);
+    line-clamp: var(--project-summary-lines, none);
+    overflow: hidden;
+  }
 }
 
 .project-card__image {
@@ -18,22 +38,6 @@
   aspect-ratio: 16 / 9;
   object-fit: cover;
   border-radius: var(--radius-md);
-}
-
-.project-card__title {
-  margin: 0;
-}
-
-.project-card__summary {
-  flex: 1;
-  margin: 0;
-  color: var(--color-muted);
-  // A parent can set --project-summary-lines to clamp the text (home page).
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: var(--project-summary-lines, none);
-  line-clamp: var(--project-summary-lines, none);
-  overflow: hidden;
 }
 
 .project-card__tech {

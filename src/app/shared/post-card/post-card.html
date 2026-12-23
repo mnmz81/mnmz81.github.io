@@ -1,16 +1,19 @@
-<article class="post-card">
-  <p class="post-card__meta">
+<mui-entry-card
+  class="post-card"
+  headingLevel="3"
+  [heading]="post().title"
+  [summary]="post().summary"
+  [href]="'/blog/' + post().slug"
+  [titleTransitionName]="'post-title-' + post().slug"
+  (clicked)="open($event)"
+>
+  <mui-meta slot="eyebrow">
     <time [attr.datetime]="post().date">{{ post().date + 'T00:00:00Z' | date: 'mediumDate' : 'UTC' }}</time>
-    <span aria-hidden="true">·</span>
     <span>{{ post().readingMinutes }} min read</span>
-  </p>
-  <h3 class="post-card__title" [style.view-transition-name]="'post-title-' + post().slug">
-    <a class="post-card__link" [routerLink]="['/blog', post().slug]">{{ post().title }}</a>
-  </h3>
-  <p class="post-card__summary">{{ post().summary }}</p>
+  </mui-meta>
   <ul class="post-card__tags" aria-label="Tags">
     @for (tag of post().tags; track tag) {
-      <li><a class="chip" [routerLink]="['/blog/tags', tag]">#{{ tag }}</a></li>
+      <li><a muiChip class="chip" [routerLink]="['/blog/tags', tag]">#{{ tag }}</a></li>
     }
   </ul>
-</article>
+</mui-entry-card>

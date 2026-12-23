@@ -19,9 +19,9 @@ test('post page renders content, code and a working toc', async ({ page, isMobil
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Angular Signals in practice');
   await expect(page.locator('.prose pre.shiki')).toBeVisible();
 
-  // The desktop TOC (hidden on mobile) also has an "On this page" title, so scope to the mobile disclosure.
-  if (isMobile) await page.locator('.toc--mobile').getByText('On this page').click();
-  await page.locator(isMobile ? '.toc--mobile' : '.toc--desktop').getByRole('link', { name: 'Takeaways' }).click();
+  // The TOC is one disclosure: open on wide screens, closed on mobile.
+  if (isMobile) await page.locator('.toc summary').click();
+  await page.locator('.toc').getByRole('link', { name: 'Takeaways' }).click();
   await expect(page).toHaveURL(/#takeaways$/);
   await expect(page.locator('#takeaways')).toBeInViewport();
 });
